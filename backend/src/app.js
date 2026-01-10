@@ -1,14 +1,19 @@
 const express = require("express");
 const cors = require("cors");
 const { Merchant } = require("./models");
-const app = express();
+
 const orderRoutes = require("./routes/orderRoutes");
 const paymentRoutes = require("./routes/payment.routes");
+const publicRoutes = require("./routes/public.routes");
+
+const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use(orderRoutes);
-app.use("/api/v1", paymentRoutes);
+
+app.use("/api/v1/orders", orderRoutes);
+app.use("/api/v1/payments", paymentRoutes);
+app.use("/api/v1", publicRoutes);
 
 app.get("/", (req, res) => {
   res.send("Payment Gateway Backend is running");
